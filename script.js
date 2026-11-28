@@ -808,6 +808,31 @@ function initProductPage() {
   overlay.addEventListener('click', function(e) { if (e.target === overlay) closeProductModal(); });
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeProductModal(); });
 
+  var stickyBar = document.getElementById('stickyBuyBar');
+  if (stickyBar) {
+    var stickyPreviewBtn = document.getElementById('stickyPreviewBtn');
+    var stickyGetBtn     = document.getElementById('stickyGetBtn');
+    var heroSection       = document.querySelector('.product-hero');
+
+    if (stickyGetBtn && buyBtn) {
+      stickyGetBtn.addEventListener('click', function() { buyBtn.click(); });
+    }
+    if (stickyPreviewBtn) {
+      stickyPreviewBtn.addEventListener('click', function() {
+        var gallery = document.getElementById('galleryMainWrap');
+        if (gallery) gallery.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+    if (heroSection && 'IntersectionObserver' in window) {
+      var stickyObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          stickyBar.classList.toggle('visible', !entry.isIntersecting);
+        });
+      }, { threshold: 0 });
+      stickyObserver.observe(heroSection);
+    }
+  }
+
   injectCryptoPayment(overlay);
 }
 
